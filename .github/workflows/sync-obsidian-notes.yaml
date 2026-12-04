@@ -1,0 +1,47 @@
+name: Sync Published Obsidian Notes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15,45 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout obsidian-nolebase-notes
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout obsidian-note-sync
+        uses: actions/checkout@v4
+        with:
+          repository: rover1024/obsidian-note-sync
+          path: .sync-source
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Filter and sync publish:true notes
+        run: node scripts/sync-notes.mjs
+
+      - name: Remove temporary source checkout
+        run: rm -rf .sync-source
+
+      - name: Commit and push synced docs
+        run: |
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/
+            git commit -m "docs: sync published notes ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No changes to published notes."
+          fi
