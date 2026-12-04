@@ -279,3 +279,8 @@ html, body {
   color: white;
   background-color: #4b4b4b;
 }
+
+.VPHero .image-src {
+  border-radius: 50%;
+  object-fit: cover;
+}
