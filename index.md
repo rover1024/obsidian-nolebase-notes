@@ -2,16 +2,16 @@
 layout: home
 sidebar: false
 
-title: Sonny's
+title: Rover's
 titleTemplate: Mini Universe
 
 hero:
-  name: SonnyBoy
-  text: Sonny's Mini Universe
+  name: Rover
+  text: Rover's Mini Universe
   tagline: 一个小小的宇宙，记录着我的所思所想
   image:
-    src: /nina_logo.svg
-    alt: Vitest
+    src: /avatar.png
+    alt: Rover
   actions:
     - theme: brand
       text: 开始阅读
@@ -34,5 +34,3 @@ features:
     details: 强大的知识库管理工具，支持花样繁多的插件和拓展，让知识管理变得更加简单。
     icon: 🗃
 ---
-
-<HomePage />

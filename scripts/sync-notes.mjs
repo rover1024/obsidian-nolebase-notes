@@ -6,14 +6,14 @@ const ROOT_DIR = path.resolve(import.meta.dirname, '..')
 const SOURCE_DIR = path.resolve(process.env.SOURCE_DIR || path.join(ROOT_DIR, '.sync-source'))
 const DOCS_DIR = path.join(ROOT_DIR, 'docs')
 
-const IGNORED_DIRS = new Set(['.git', '.obsidian', '.trash', 'node_modules'])
+const IGNORED_DIRS = new Set(['.git', '.obsidian', '.trash', 'node_modules', 'PDF'])
 const ASSET_DIRS = new Set(['assets', '图片'])
 
-function hasPublishTrue(content) {
+function isPublishDisabled(content) {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
   if (!match)
     return false
-  return /^publish:\s*(?:true|"true"|'true')\s*$/m.test(match[1])
+  return /^publish:\s*(?:false|"false"|'false')\s*$/m.test(match[1])
 }
 
 function walkFiles(dir, baseDir = dir, results = []) {
@@ -70,7 +70,7 @@ for (const { fullPath, relPath } of files) {
     continue
 
   const content = fs.readFileSync(fullPath, 'utf8')
-  if (!hasPublishTrue(content))
+  if (isPublishDisabled(content))
     continue
 
   const dest = path.join(DOCS_DIR, relPath)
