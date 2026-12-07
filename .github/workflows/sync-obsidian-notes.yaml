@@ -2,6 +2,8 @@ name: Sync Published Obsidian Notes
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-notes]
   schedule:
     - cron: '15,45 * * * *'
 
