@@ -59,7 +59,8 @@ for (const { fullPath, relPath } of files) {
   const topDir = relPath.split(path.sep)[0]
 
   if (ASSET_DIRS.has(topDir)) {
-    const dest = path.join(DOCS_DIR, relPath)
+    const targetRelPath = relPath.replace(/\.md\.md$/i, '.md')
+  const dest = path.join(DOCS_DIR, targetRelPath)
     fs.mkdirSync(path.dirname(dest), { recursive: true })
     fs.copyFileSync(fullPath, dest)
     assetCount++
@@ -73,7 +74,8 @@ for (const { fullPath, relPath } of files) {
   if (isPublishDisabled(content))
     continue
 
-  const dest = path.join(DOCS_DIR, relPath)
+  const targetRelPath = relPath.replace(/\.md\.md$/i, '.md')
+  const dest = path.join(DOCS_DIR, targetRelPath)
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   fs.writeFileSync(dest, content, 'utf8')
   publishedCount++
