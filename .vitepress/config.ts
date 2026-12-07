@@ -140,7 +140,7 @@ export default defineConfig({
     footer: {
       message: 'Power by nolebase',
       copyright:
-        '<a class="footer-cc-link" target="_blank" href="#">MIT</a> © 2027-PRESENT 写前端的刻猫猫',
+        '<a class="footer-cc-link" target="_blank" href="#">MIT</a> © 2027-PRESENT Rover',
     },
     search: {
       provider: 'local',

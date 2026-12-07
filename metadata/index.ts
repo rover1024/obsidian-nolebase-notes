@@ -1,7 +1,7 @@
 /** 文本 */
-export const siteName = "Rover's Mini Universe"
+export const siteName = "Rover's Obsidian"
 export const siteShortName = 'Rover'
-export const siteDescription = "Rover's Mini Universe"
+export const siteDescription = '这是 Rover 的 Obsidian 笔记站点。'
 
 /** 文档所在目录 */
 export const include = ['docs']
